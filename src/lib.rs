@@ -43,3 +43,54 @@ pub fn fibonacci(n: i64) -> i64 {
     }
     fibonacci(n - 1) + fibonacci(n - 2)
 }
+
+pub fn is_prime(n: i64) -> bool {
+    if n <= 1 {
+        return false;
+    }
+
+    let mut i = 2;
+    while i*i <= n {
+        if n % i == 0 {
+            return false;
+        }
+        i += 1;
+    }
+    println!("{} is prime", n);
+    true
+}
+
+pub fn sum_primes_to_n(n: i64) -> i64 {
+    let mut sum: i64 = 0;
+    for i in 2..n {
+        match is_prime(i) {
+            true => sum += i,
+            false => continue,
+        }
+    }
+    sum
+}
+
+fn find_largest_integer(numbers: &[i64]) -> Option<&i64> {
+    numbers.iter().max()
+}
+
+pub fn largest_prime_factor(n: i64) -> i64 {
+    let mut target = n;
+    let mut factors = vec![];
+    let mut current_factor = 2;
+    while target > 1 {
+        if target % current_factor == 0 {
+            factors.push(current_factor);
+            target = target / current_factor;
+        } else {
+            current_factor += 1;
+        }
+    }
+    
+    if let Some(largest) = find_largest_integer(&factors) {
+        *largest
+    } else {
+        n
+    }
+}
