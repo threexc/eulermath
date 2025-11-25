@@ -28,7 +28,7 @@ impl std::error::Error for EulerMathError {}
 /// 
 /// # Returns
 /// * `Ok(i64)` - Successfully parsed integer
-/// * `Err(String)` - Error message if reading or parsing fails
+/// * `Err(EulerMathError)` - Error if reading or parsing fails
 /// 
 /// # Examples
 /// ```
