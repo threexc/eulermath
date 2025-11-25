@@ -25,8 +25,8 @@ fn test_is_prime() {
 
 #[test]
 fn test_sum_primes() {
-    assert_eq!(sum_primes_to_n(5), 5);
-    assert_eq!(sum_primes_to_n(10), 17);
-    assert_eq!(sum_primes_to_n(50), 328);
-    assert_eq!(sum_primes_to_n(100), 1060);
+    assert_eq!(sum_primes_to_n(5), Some(5));
+    assert_eq!(sum_primes_to_n(10), Some(17));
+    assert_eq!(sum_primes_to_n(50), Some(328));
+    assert_eq!(sum_primes_to_n(100), Some(1060));
 }

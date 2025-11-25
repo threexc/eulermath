@@ -101,14 +101,19 @@ pub fn is_prime(n: i64) -> bool {
     true
 }
 
-pub fn sum_primes_to_n(n: i64) -> i64 {
+pub fn sum_primes_to_n(n: i64) -> Option<i64> {
+    if n <= 2 {
+        return Some(0);
+    }
+
     let mut sum: i64 = 0;
     for i in 2..n {
         if is_prime(i) {
-            sum += i;
+            sum = sum.checked_add(i)?;
         }
     }
-    sum
+
+    Some(sum)
 }
 
 fn find_largest_integer(numbers: &[i64]) -> Option<&i64> {
