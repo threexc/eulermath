@@ -116,26 +116,38 @@ pub fn sum_primes_to_n(n: i64) -> Option<i64> {
     Some(sum)
 }
 
-fn find_largest_integer(numbers: &[i64]) -> Option<&i64> {
-    numbers.iter().max()
-}
+pub fn largest_prime_factor(n: i64) -> Option<i64> {
+    if n <= 1 {
+        return None;
+    }
 
-pub fn largest_prime_factor(n: i64) -> i64 {
     let mut target = n;
-    let mut factors = vec![];
-    let mut current_factor = 2;
-    while target > 1 {
-        if target % current_factor == 0 {
-            factors.push(current_factor);
-            target = target / current_factor;
-        } else {
-            current_factor += 1;
+    let mut largest_factor = None;
+
+    // Handle factor of 2
+    if target % 2 == 0 {
+        largest_factor = Some(2);
+        while target % 2 == 0 {
+            target /= 2;
         }
     }
-    
-    if let Some(largest) = find_largest_integer(&factors) {
-        *largest
-    } else {
-        n
+
+    // Check odd factors from 3 onwards
+    let mut current_factor = 3;
+    while current_factor * current_factor <= target {
+        if target % current_factor == 0 {
+            largest_factor = Some(current_factor);
+            while target % current_factor == 0 {
+                target /= current_factor;
+            }
+        }
+        current_factor += 2;
     }
+
+    // If target > 1, then it's a prime factor
+    if target > 1 {
+        largest_factor = Some(target);
+    }
+
+    largest_factor
 }
