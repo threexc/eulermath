@@ -104,9 +104,8 @@ pub fn is_prime(n: i64) -> bool {
 pub fn sum_primes_to_n(n: i64) -> i64 {
     let mut sum: i64 = 0;
     for i in 2..n {
-        match is_prime(i) {
-            true => sum += i,
-            false => continue,
+        if is_prime(i) {
+            sum += i;
         }
     }
     sum
