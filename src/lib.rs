@@ -56,7 +56,6 @@ pub fn is_prime(n: i64) -> bool {
         }
         i += 1;
     }
-    println!("{} is prime", n);
     true
 }
 
