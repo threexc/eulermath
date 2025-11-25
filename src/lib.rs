@@ -71,11 +71,11 @@ pub fn fibonacci_linear(n: i64) -> i64 {
 
     curr
 }
-pub fn fibonacci_factorial(n: i64) -> i64 {
+pub fn fibonacci_recursive(n: i64) -> i64 {
     if n <= 1 {
         return n;
     }
-    fibonacci_factorial(n - 1) + fibonacci_factorial(n - 2)
+    fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
 }
 
 pub fn is_prime(n: i64) -> bool {

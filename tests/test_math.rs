@@ -1,4 +1,4 @@
-use eulermath::{fibonacci_linear, fibonacci_factorial, is_prime, sum_primes_to_n};
+use eulermath::{fibonacci_linear, fibonacci_recursive, is_prime, sum_primes_to_n};
 
 #[test]
 fn test_fibonacci() {
@@ -6,7 +6,7 @@ fn test_fibonacci() {
     let sums = vec![0, 1, 55];
     for (i, _item) in integers.iter().enumerate() {
         assert_eq!(fibonacci_linear(integers[i]), sums[i], "fibonacci_linear() for {} is not {}", integers[i], sums[i]);
-        assert_eq!(fibonacci_factorial(integers[i]), sums[i], "fibonacci_factorial() for {} is not {}", integers[i], sums[i]);
+        assert_eq!(fibonacci_recursive(integers[i]), sums[i], "fibonacci_recursive() for {} is not {}", integers[i], sums[i]);
     }
 }
 
