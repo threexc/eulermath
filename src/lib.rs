@@ -55,27 +55,49 @@ pub fn read_integer_from_stdin() -> Result<i64, EulerMathError> {
     read_integer(stdin.lock())
 }
 
-pub fn fibonacci_linear(n: i64) -> i64 {
+/// Computes the nth Fibonacci number using an iterative approach.
+///
+/// # Time Complexity
+/// O(n)
+///
+/// # Space Complexity
+/// O(1)
+///
+/// # Arguments
+/// * `n` - The position in the Fibonacci sequence (0-indexed)
+///
+/// # Returns
+/// * `Some(i64)` - The nth Fibonacci number if it fits in i64
+/// * `None` - If n is negative or the result would overflow
+///
+/// # Examples
+/// ```
+/// use eulermath::fibonacci;
+///
+/// assert_eq!(fibonacci(0), Some(0));
+/// assert_eq!(fibonacci(1), Some(1));
+/// assert_eq!(fibonacci(10), Some(55));
+/// assert_eq!(fibonacci(-1), None);
+/// ```
+pub fn fibonacci(n: i64) -> Option<i64> {
+    if n < 0 {
+        return None;
+    }
+
     if n <= 1 {
-        return n;
+        return Some(n);
     }
 
     let mut prev = 0i64;
     let mut curr = 1i64;
 
     for _ in 2..=n {
-        let next = prev + curr;
+        let next = prev.checked_add(curr)?;
         prev = curr;
         curr = next;
     }
 
-    curr
-}
-pub fn fibonacci_recursive(n: i64) -> i64 {
-    if n <= 1 {
-        return n;
-    }
-    fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+    Some(curr)
 }
 
 pub fn is_prime(n: i64) -> bool {
