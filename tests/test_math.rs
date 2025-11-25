@@ -1,24 +1,26 @@
-use eulermath::{fibonacci, is_prime, sum_primes_to_n};
+use eulermath::{fibonacci_linear, fibonacci_factorial, is_prime, sum_primes_to_n};
 
 #[test]
 fn test_fibonacci() {
-    assert_eq!(fibonacci(0), 0);
-    assert_eq!(fibonacci(1), 1);
-    assert_eq!(fibonacci(10), 55);
+    let integers = vec![0, 1, 10];
+    let sums = vec![0, 1, 55];
+    for (i, _item) in integers.iter().enumerate() {
+        assert_eq!(fibonacci_linear(integers[i]), sums[i], "fibonacci_linear() for {} is not {}", integers[i], sums[i]);
+        assert_eq!(fibonacci_factorial(integers[i]), sums[i], "fibonacci_factorial() for {} is not {}", integers[i], sums[i]);
+    }
 }
 
 #[test]
 fn test_is_prime() {
-    assert!(is_prime(2));
-    assert!(is_prime(3));
-    assert!(is_prime(5));
-    assert!(is_prime(11));
-    assert!(is_prime(29));
-    assert!(is_prime(1823));
-    assert!(is_prime(7919));
-    assert!(!is_prime(49));
-    assert!(!is_prime(100));
-    assert!(!is_prime(6608));
+    let primes = vec![2, 3, 5, 11, 29, 1823, 7919];
+    let composites = vec![49, 100, 6608];
+    for (i, _item) in primes.iter().enumerate() {
+        assert!(is_prime(primes[i]));
+    }
+
+    for (i, _item) in composites.iter().enumerate() {
+        assert!(!is_prime(composites[i]));
+    }
 }
 
 #[test]
