@@ -55,11 +55,27 @@ pub fn read_integer_from_stdin() -> Result<i64, EulerMathError> {
     read_integer(stdin.lock())
 }
 
-pub fn fibonacci(n: i64) -> i64 {
+pub fn fibonacci_linear(n: i64) -> i64 {
     if n <= 1 {
         return n;
     }
-    fibonacci(n - 1) + fibonacci(n - 2)
+
+    let mut prev = 0i64;
+    let mut curr = 1i64;
+
+    for _ in 2..=n {
+        let next = prev + curr;
+        prev = curr;
+        curr = next;
+    }
+
+    curr
+}
+pub fn fibonacci_factorial(n: i64) -> i64 {
+    if n <= 1 {
+        return n;
+    }
+    fibonacci_factorial(n - 1) + fibonacci_factorial(n - 2)
 }
 
 pub fn is_prime(n: i64) -> bool {
