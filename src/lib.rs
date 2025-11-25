@@ -1,4 +1,25 @@
 use std::io::{self, BufRead};
+use std::fmt;
+
+/// Custom error type for library operations
+#[derive(Debug, Clone, PartialEq)]
+pub enum EulerMathError {
+    IoError(String),
+    ParseError(String),
+    InvalidInput(String),
+}
+
+impl fmt::Display for EulerMathError {
+    fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+        match self {
+            EulerMathError::IoError(msg) => write!(f, "IO error: {}", msg),
+            EulerMathError::ParseError(msg) => write!(f, "Parse error: {}", msg),
+            EulerMathError::InvalidInput(msg) => write!(f, "Invalid input: {}", msg),
+        }
+    }
+}
+
+impl std::error::Error for EulerMathError {}
 
 /// Reads an integer from the provided reader.
 /// 
@@ -17,22 +38,19 @@ use std::io::{self, BufRead};
 /// let result = read_integer(input);
 /// assert_eq!(result, Ok(42));
 /// ```
-pub fn read_integer<R: BufRead>(mut reader: R) -> Result<i64, String> {
+pub fn read_integer<R: BufRead>(mut reader: R) -> Result<i64, EulerMathError> {
     let mut input = String::new();
-    
     reader
         .read_line(&mut input)
-        .map_err(|e| format!("Failed to read input: {}", e))?;
-    
+        .map_err(|e| EulerMathError::IoError(e.to_string()))?;
+
     input
         .trim()
         .parse::<i64>()
-        .map_err(|e| format!("Failed to parse integer: {}", e))
+        .map_err(|e| EulerMathError::ParseError(e.to_string()))
 }
 
-/// Convenience function for reading from stdin.
-/// This is what you'd typically call in your main program.
-pub fn read_integer_from_stdin() -> Result<i64, String> {
+pub fn read_integer_from_stdin() -> Result<i64, EulerMathError> {
     let stdin = io::stdin();
     read_integer(stdin.lock())
 }
