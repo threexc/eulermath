@@ -100,6 +100,31 @@ pub fn fibonacci(n: i64) -> Option<i64> {
     Some(curr)
 }
 
+pub fn reversed_number(n: i64) -> Option<i64> {
+    let mut num = n;
+    let is_negative = num < 0;
+
+    if num == i64::MIN {
+        return None;
+    }
+
+    if is_negative {
+        num = -num;
+    }
+
+    let mut reversed_num = 0i64;
+    while num != 0 {
+        reversed_num = reversed_num.checked_mul(10)?.checked_add(num % 10)?;
+        num /= 10;
+    }
+
+    if is_negative {
+        reversed_num.checked_neg()
+    } else {
+        Some(reversed_num)
+    }
+}
+
 pub fn is_prime(n: i64) -> bool {
     if n <= 1 {
         return false;

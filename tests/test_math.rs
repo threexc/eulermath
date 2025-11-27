@@ -1,4 +1,4 @@
-use eulermath::{fibonacci, is_prime, sum_primes_to_n, largest_prime_factor};
+use eulermath::{fibonacci, is_prime, largest_prime_factor, sum_primes_to_n, reversed_number};
 
 #[test]
 fn test_fibonacci_basic() {
@@ -108,4 +108,57 @@ fn test_largest_prime_factor_powers() {
     assert_eq!(largest_prime_factor(8), Some(2));    // 2³
     assert_eq!(largest_prime_factor(27), Some(3));   // 3³
     assert_eq!(largest_prime_factor(32), Some(2));   // 2⁵
+}
+
+#[test]
+fn test_reversed_number_basic_reversal() {
+    assert_eq!(reversed_number(123), Some(321));
+    assert_eq!(reversed_number(456), Some(654));
+}
+
+#[test]
+fn test_reversed_number_zero() {
+    assert_eq!(reversed_number(0), Some(0));
+}
+
+#[test]
+fn test_reversed_number_single_digit() {
+    assert_eq!(reversed_number(7), Some(7));
+}
+
+#[test]
+fn test_reversed_number_trailing_zeros() {
+    assert_eq!(reversed_number(1200), Some(21));
+    assert_eq!(reversed_number(100), Some(1));
+}
+
+#[test]
+fn test_reversed_number_negative_numbers() {
+    assert_eq!(reversed_number(-123), Some(-321));
+    assert_eq!(reversed_number(-456), Some(-654));
+}
+
+#[test]
+fn test_reversed_number_overflow() {
+    // i64::MAX = 9223372036854775807
+    // We need a number that when reversed exceeds i64::MAX
+    // 8085774586302733229 reversed = 9223372036854775808 which is > i64::MAX
+    assert_eq!(reversed_number(8085774586302733229), None);
+
+    // Another example: 9085774586302733229 reversed would also overflow
+    assert_eq!(reversed_number(9085774586302733229), None);
+}
+
+#[test]
+fn test_reversed_number_near_overflow() {
+    // A number that reverses without overflow
+    assert_eq!(reversed_number(123456789012345), Some(543210987654321));
+    // i64::MAX reversed is valid
+    assert_eq!(reversed_number(9223372036854775807), Some(7085774586302733229));
+}
+
+#[test]
+fn test_reversed_number_negative_overflow() {
+    // i64::MIN is -9223372036854775808
+    assert_eq!(reversed_number(i64::MIN), None);
 }
