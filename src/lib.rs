@@ -100,6 +100,21 @@ pub fn fibonacci(n: i64) -> Option<i64> {
     Some(curr)
 }
 
+/// Computes the reversed value of the number n.
+/// # Returns
+/// * `Some(i64)` - If the reverse of n fits in i64
+/// * `None` - If the result would overflow
+///
+/// # Examples
+/// ```
+/// use eulermath::reversed_number;
+///
+/// assert_eq!(reversed_number(0), Some(0));
+/// assert_eq!(reversed_number(123), Some(321));
+/// assert_eq!(reversed_number(-456), Some(-654));
+/// assert_eq!(reversed_number(1000), Some(1));
+/// assert_eq!(reversed_number(1001), Some(1001));
+/// ```
 pub fn reversed_number(n: i64) -> Option<i64> {
     let mut num = n;
     let is_negative = num < 0;
